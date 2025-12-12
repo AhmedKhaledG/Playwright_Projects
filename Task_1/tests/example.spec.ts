@@ -85,6 +85,20 @@ test('keyboard_actions', async ({ page }) => {
 
 
 
+test('test_test', async ({ page }) => {
+  await page.goto('https://nebula-test-lab-lv1.vercel.app/');
+  await page.getByRole('textbox', { name: 'Username' }).click();
+  await page.getByRole('textbox', { name: 'Username' }).fill('trainer');
+  await page.getByRole('textbox', { name: 'Username' }).press('Tab');
+  await page.getByRole('textbox', { name: 'Password 👁️' }).fill('selenium123');
+  await page.getByRole('textbox', { name: 'Password 👁️' }).press('Enter');
+  await page.getByRole('button', { name: 'Login' }).click();
+  await page.getByRole('link', { name: '10 Keyboard Actions Typing,' }).click();
+  await page.getByRole('textbox', { name: 'Type here and press keys' }).click();
+  await page.getByRole('textbox', { name: 'Type here and press keys' }).pressSequentially('Is everything $100%functional? (#&@%^*`~)');
+  await expect(page.locator('#last-key')).toContainText('Last key: )');
+  await expect(page.locator('#key-sequence')).toContainText('Last 10 keys: Shift | ^ | Shift | * | ` | Shift | ~ | Shift | )');
+});
 
 test('scrolling', async ({ page }) => {
   await page.goto('https://nebula-test-lab-lv1.vercel.app/');
